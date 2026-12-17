@@ -85,6 +85,20 @@ label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
   .sidebar-open{display:block!important;position:fixed;z-index:30;top:64px;left:0;bottom:0}
 }
 
+/* Dashboard */
+.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.dash-head h1{margin-bottom:var(--space-1)}
+.dash-grid{display:grid;gap:var(--space-4);grid-template-columns:1fr;margin-bottom:var(--space-4)}
+@media(min-width:900px){.dash-grid{grid-template-columns:3fr 2fr}}
+.chart-box{position:relative;height:280px}
+.dash-grid2{display:grid;gap:var(--space-4);grid-template-columns:1fr}
+@media(min-width:900px){.dash-grid2{grid-template-columns:1fr 1fr 1fr}}
+.top-list{margin:0 0 var(--space-3);padding:0;list-style:none}
+.top-list li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.top-list li:last-child{border-bottom:none}
+.quick-grid{display:grid;gap:var(--space-2);grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.quick-grid .btn{justify-content:center;font-size:.88rem}
+
 /* Toolbar, tables, KPIs */
 .toolbar{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4)}
 .toolbar input{flex:1;min-width:180px}
@@ -97,9 +111,13 @@ tbody tr:hover{background:#f6f8fb}
 .status-Paid,.status-Active,.status-Present,.status-Issued,.status-Sent,.status-Approved,.status-Reversed{color:var(--success);font-weight:600}
 .status-Cancelled,.status-Absent{color:var(--error);font-weight:600}
 .status-Unpaid,.status-Pending,.status-Leave,.status-New{color:var(--warning);font-weight:600}
-.kpis{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:var(--space-5)}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--space-4);box-shadow:var(--shadow)}
-.kpi .num{font-family:var(--font-display);font-size:2rem;font-weight:700}
+.kpis{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:var(--space-5)}
+.kpi{display:flex;gap:var(--space-3);align-items:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:var(--space-4);box-shadow:var(--shadow);text-decoration:none;color:var(--text);
+  transition:transform .15s ease-out,border-color .15s ease-out}
+.kpi:hover{transform:translateY(-2px);border-color:var(--primary)}
+.kpi-icon{font-size:1.6rem;background:#eef2fd;border-radius:var(--radius-sm);width:48px;height:48px;display:grid;place-items:center;flex-shrink:0}
+.kpi .num{font-family:var(--font-display);font-size:1.5rem;font-weight:700;line-height:1.2}
 .empty{padding:var(--space-6);text-align:center;color:var(--muted)}
 .pager{display:flex;gap:var(--space-2);align-items:center;justify-content:center;padding:var(--space-3)}
 .actions-cell{display:flex;gap:6px}
@@ -122,7 +140,8 @@ tbody tr:hover{background:#f6f8fb}
 /* Footer & misc */
 .site-footer{border-top:1px solid var(--border);padding:var(--space-5) 0;margin-top:var(--space-6);color:var(--muted);font-size:.9rem}
 @media print{
-  .site-header,.app-header,.sidebar,.banner,.toolbar,.pager,.actions-cell,.site-footer,.toasts,.btn{display:none!important}
+  .site-header,.app-header,.sidebar,.banner,.toolbar,.pager,.actions-cell,.site-footer,.toasts,.btn,.dash-head .btn{display:none!important}
   body{background:#fff} .table-wrap{border:none} .app-main{padding:0}
+  .kpi,.card{box-shadow:none} .chart-box{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

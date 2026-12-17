@@ -100,8 +100,8 @@ function renderModule(key) {
 
 function rowHtml(cfg, key, r) {
   const cells = cfg.columns.map(c => {
-    let v = r[c.name] !== undefined ? r[c] : '';
-    if (c === cfg.filter || c === 'status') v = '<span class="status-' + esc(v) + '">' + esc(v) + '</span>';
+    let v = r[c.name] !== undefined ? r[c.name] : '';
+    if (c.name === cfg.filter || c.name === 'status') v = '<span class="status-' + esc(v) + '">' + esc(v) + '</span>';
     return '<td>' + esc(v) + '</td>';
   }).join('');
   let actions = '<button class="btn btn-sm btn-ghost" data-act="view" data-id="' + esc(r.id) + '">View</button>';
